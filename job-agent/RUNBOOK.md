@@ -66,3 +66,10 @@ del agente; resume el prompt maestro (rol, objetivos, reglas y reportes).
 - TubeScience: tablero de Greenhouse, solo roles marcados como "Remote".
 
 Lee el detalle completo de cada vacante antes de puntuarla: salario, elegibilidad para Colombia y requisitos excluyentes.
+
+## Reglas ATS para todo CV
+- Encabezados estándar: Summary, Work Experience, Freelance Projects, Skills, Education y Languages, cada uno por separado.
+- En cada experiencia: "Cargo | Fechas" en una línea y "Empresa | Ubicación" en la siguiente. Nada de tablas, columnas, texto dentro de imágenes ni datos en encabezados o pies de página.
+- Frases exactas de la vacante, solo si Omar las puede respaldar. Siglas con su expansión, por ejemplo KPIs (key performance indicators). Nombres completos de herramientas.
+- Verificar el PDF con `pdftotext`: el orden debe ser correcto, sin palabras partidas ni guiones de corte. Una página.
+- Base vigente: CV v3 (ATS). Cada vacante se adapta desde ahí, cambiando solo el titular, el resumen y el orden de los bullets.

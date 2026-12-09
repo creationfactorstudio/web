@@ -1,0 +1,27 @@
+{
+  "notion": {
+    "command_center_page": "431945ea058a81ff9ef3fec11b6e922a",
+    "data_sources": {
+      "opportunities": "431945ea-058a-8120-adb6-000bcc529f1e",
+      "applications": "431945ea-058a-8109-b5d9-000b32592304",
+      "companies": "431945ea-058a-8166-8d06-000b4127d7d1",
+      "documents": "431945ea-058a-81fe-a9e5-000bf5c9ba64",
+      "interviews": "431945ea-058a-8104-903b-000b3e00135d",
+      "weekly": "431945ea-058a-8100-8f84-000baa7f30a6"
+    }
+  },
+  "keywords": [
+    "video editor", "video content", "social media", "content creator",
+    "content producer", "content manager", "content strateg", "community manager",
+    "ugc", "creative strateg", "videographer", "photographer", "multimedia",
+    "short-form", "reels", "tiktok", "brand content"
+  ],
+  "exclude_regions": ["usa only", "us only", "asia only", "europe only", "uk only", "canada only", "india"],
+  "watch_boards": [
+    "https://www.careers-page.com/talentcross",
+    "https://remotetalentlatam.com",
+    "https://becreatives.co/careers",
+    "https://job-boards.greenhouse.io/tubescience52"
+  ],
+  "income_goal_usd_month": 1500
+}

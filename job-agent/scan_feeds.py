@@ -76,7 +76,39 @@ def harvest():
             add("Working Nomads", j.get("title"), j.get("company_name"), j.get("location"),
                 j.get("pub_date"), j.get("url", ""))
     except Exception as e: print("workingnomads:", e, file=sys.stderr)
+    harvest_agencies(add)
     return out
+
+
+def _text(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def harvest_agencies(add):
+    """LATAM recruiting agencies and company boards: the highest-yield source.
+    One request per board per run (Workable answers 429 if polled harder)."""
+    try:  # Remote Talent LATAM (Workable widget API)
+        w = json.loads(get("https://apply.workable.com/api/v1/widget/accounts/remote-talent-latam"))
+        for j in w.get("jobs", []):
+            loc = ", ".join(l.get("country", "") for l in j.get("locations", [])) or j.get("country", "")
+            add("Remote Talent LATAM", j.get("title"), "Remote Talent LATAM", loc,
+                j.get("published_on"), j.get("shortlink") or j.get("url", ""))
+    except Exception as e: print("workable:", e, file=sys.stderr)
+    try:  # TalentCross (Manatal careers page)
+        t = get("https://www.careers-page.com/talentcross")
+        for m in re.finditer(r'href="(/talentcross/job/[A-Z0-9]+)"[^>]*>(.*?)</a>', t, re.S):
+            add("TalentCross", _text(m.group(2)), "TalentCross", "LATAM", "",
+                "https://www.careers-page.com" + m.group(1))
+    except Exception as e: print("talentcross:", e, file=sys.stderr)
+    for board in ("tubescience52",):  # Greenhouse job boards
+        try:
+            t = get(f"https://job-boards.greenhouse.io/{board}")
+            for m in re.finditer(rf'href="(https://job-boards\.greenhouse\.io/{board}/jobs/\d+)"[^>]*>(.*?)</a>', t, re.S):
+                txt = _text(m.group(2))
+                if "remote" not in txt.lower():
+                    continue  # on-site LA/NY roles
+                add("Greenhouse", txt, board, txt, "", m.group(1))
+        except Exception as e: print(f"greenhouse {board}:", e, file=sys.stderr)
 
 
 def main():

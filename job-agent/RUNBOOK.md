@@ -58,3 +58,11 @@ del agente; resume el prompt maestro (rol, objetivos, reglas y reportes).
   `No response`.
 - Entrevista agendada: crear la fila en INTERVIEW TRACKER con preguntas probables y notas de
   preparación basadas en la vacante y el CV.
+
+## Bolsas de agencias (fuente de mayor rendimiento)
+`scan_feeds.py` también lee, con una sola solicitud por bolsa y por ejecución:
+- Remote Talent LATAM: API del widget de Workable. Si responde 429, no se reintenta ese día.
+- TalentCross: página de empleos en careers-page.com (Manatal).
+- TubeScience: tablero de Greenhouse, solo roles marcados como "Remote".
+
+Lee el detalle completo de cada vacante antes de puntuarla: salario, elegibilidad para Colombia y requisitos excluyentes.
